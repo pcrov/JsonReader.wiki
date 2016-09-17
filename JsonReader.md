@@ -1,5 +1,3 @@
-# JsonReader
-
 When dealing with documents large enough that memory becomes an issue that you'll want a streaming
 parser - either a pull parser such as this, or a SAX-style push parser. For an overview of the differences between push
 and pull parsers see [*XML reader models: SAX versus XML pull parser*](http://www.firstobject.com/xml-reader-sax-vs-xml-pull-parser.htm) - the article focuses on XML but the same concepts apply.
