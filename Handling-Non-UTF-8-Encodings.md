@@ -22,7 +22,9 @@ fclose($stream);
 Or as part of the URI passed to [`open()`][5]:
 ```php
 $reader->open(
-    "php://filter/read=" . urlencode("convert.iconv.UTF-32/UTF-8") . "/resource=UTF-32.json"
+    "php://filter/read=" .
+    urlencode("convert.iconv.UTF-32/UTF-8") .
+    "/resource=UTF-32.json"
 );
 ```
 
