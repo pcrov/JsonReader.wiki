@@ -10,3 +10,4 @@ data that might otherwise disappear.
 In keeping with better handling for edge cases, numbers from JSON will be returned as strings rather than automatically cast to integers or floats. This is to allow for more precise handling via [BC Math](http://php.net/bcmath) or [GMP](http://php.net/gmp) should the need arise.
 
 * [[JsonReader API|jsonreader-api]]
+* [[Examples|examples]]
