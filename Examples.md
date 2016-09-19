@@ -1,4 +1,7 @@
 ## Example 1
+
+Parse a JSON string. Look for all numbers and output their value and associated property name.
+
 ```php
 use pcrov\JsonReader\JsonReader;
 
@@ -34,7 +37,9 @@ id: 5004
 
 ## Example 2
 
-(With the JSON from example 1 in a file named "data.json".)
+*(With the JSON from example 1 in a file named "data.json".)*
+
+Parse a file. Read every property named "type" and output its value.
 
 ```php
 use pcrov\JsonReader\JsonReader;
@@ -55,4 +60,42 @@ Chocolate with Sprinkles
 Maple
 ```
 
----
+## Example 3
+
+Read until the first (and only, in this case) "toppings" property and output its array entirely
+
+```php
+use pcrov\JsonReader\JsonReader;
+
+$reader = new JsonReader();
+$reader->open("data.json");
+
+$reader->read("toppings");
+print_r($reader->value());
+
+$reader->close();
+```
+Output:
+```
+Array
+(
+    [0] => Array
+        (
+            [id] => 5002
+            [type] => Glazed
+        )
+
+    [1] => Array
+        (
+            [id] => 5006
+            [type] => Chocolate with Sprinkles
+        )
+
+    [2] => Array
+        (
+            [id] => 5004
+            [type] => Maple
+        )
+
+)
+```
