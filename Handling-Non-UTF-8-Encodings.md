@@ -3,13 +3,14 @@ This parser only supports UTF-8 and there are no plans to change that.
 
 If you need to parse JSON that's in another encoding you can use an [iconv][2] stream filter to transcode it to UTF-8 on the fly.
 
-Either set on an existing stream via [`stream_filter_append()`][3] that's then passed to [`stream()`][4]:
+Either set it on an existing stream via [`stream_filter_append()`][3] that's then passed to [`stream()`][4]:
 ```php
 use pcrov\JsonReader\JsonReader;
 
-$reader = new JsonReader();
 $stream = fopen("UTF-32.json", "rb");
 stream_filter_append($stream, "convert.iconv.UTF-32/UTF-8");
+
+$reader = new JsonReader();
 $reader->stream($stream);
 
 while($reader->read()) { /* do stuff */ }
