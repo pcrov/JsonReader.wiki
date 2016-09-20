@@ -85,13 +85,13 @@ Returns the type of the current node, one of the JsonReader [constants](#constan
 
 #### `name() : string|null`
 
-Returns the name, if any, of the current node.
+Returns the name, if any, of the current node - i.e. the property name of an object member.
 
 ***
 
 #### `value() : mixed`
 
-Returns the value of the current node. For array and object nodes this will be evaluated on demand.
+Returns the value of the current node. For array and object nodes this will be evaluated on demand - their trees built and returned in their entirety.
 
 Objects will be returned as arrays with strings for keys. Trying to return `stdClass` objects would gain nothing but exposure to edge cases where valid JSON produces property names that are not allowed in PHP objects (e.g. "" or "\u0000".)
 
