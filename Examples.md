@@ -62,7 +62,7 @@ Maple
 
 ## Example 3
 
-Read until the first (and only, in this case) "toppings" property and output its array entirely
+Read until the first (and only, in this case) "toppings" property and output its array entirely.
 
 ```php
 use pcrov\JsonReader\JsonReader;
@@ -97,5 +97,44 @@ Array
             [type] => Maple
         )
 
+)
+```
+
+## Example 4
+
+Read until the first "toppings" property and output each element of its array individually.
+
+```php
+use pcrov\JsonReader\JsonReader;
+
+$reader = new JsonReader();
+$reader->open("data.json");
+
+$reader->read("toppings");
+$depth = $reader->depth(); // Check in a moment to break when the array is done.
+
+$reader->read(); // Step to the first element.
+do {
+    print_r($reader->value());
+} while ($reader->next() && $reader->depth() > $depth); // Read each sibling.
+
+$reader->close();
+```
+Output:
+```
+Array
+(
+    [id] => 5002
+    [type] => Glazed
+)
+Array
+(
+    [id] => 5006
+    [type] => Chocolate with Sprinkles
+)
+Array
+(
+    [id] => 5004
+    [type] => Maple
 )
 ```
