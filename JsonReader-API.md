@@ -3,17 +3,17 @@
 - [The `JsonReader` Class](#the-jsonreader-class)
   - [Constants](#constants)
   - [Methods](#methods)
-    - [`init()`](#inittraversable-parser--void)
-    - [`json()`](#jsonstring-json--void)
-    - [`open()`](#openstring-uri--void)
-    - [`stream()`](#streamresource-stream--void)
-    - [`type()`](#type--int)
-    - [`name()`](#name--stringnull)
-    - [`value()`](#value--mixed)
-    - [`depth()`](#depth--int)
-    - [`next()`](#nextstring-name--null--bool)
-    - [`read()`](#readstring-name--null--bool)
-    - [`close()`](#close--void)
+    - [`init()`](#inittraversable-parser-void)
+    - [`json()`](#jsonstring-json-void)
+    - [`open()`](#openstring-uri-void)
+    - [`stream()`](#streamresource-stream-void)
+    - [`type()`](#type-int)
+    - [`name()`](#name-stringnull)
+    - [`value()`](#value-mixed)
+    - [`depth()`](#depth-int)
+    - [`next()`](#nextstring-name--null-bool)
+    - [`read()`](#readstring-name--null-bool)
+    - [`close()`](#close-void)
 - [Exceptions](#exceptions)
   - [Hierarchy](#hierarchy)
 
@@ -35,32 +35,36 @@ JsonReader::END_ARRAY
 JsonReader::OBJECT
 JsonReader::END_OBJECT
 ```
+Options
+```php
+JsonReader::FLOATS_AS_STRINGS
+```
 
 ### Methods
 
 ***
 
-#### `init(\Traversable $parser) : void`
+#### `__construct(int $options = 0)`
 
-Initializes the reader with the given parser.
-
-You do not need to call this if you're using one of [`json()`](#jsonstring-json--void), [`open()`](#openstring-uri--void), or [`stream()`](#streamresource-stream--void) methods. It's intended to be used with manual initialization of the parser, et al., in cases where custom components are required.
-
-The `$parser` should emit tuples in the form of:
-```php
-[$type, $name, $value, $depth]
-```
-It is trusted implicitly. The behavior of the reader is undefined when given a parser not conforming with the [JSON specification, RFC 7159](https://tools.ietf.org/html/rfc7159).
+Accepts a bit field of options. Currently only `JsonReader::FLOATS_AS_STRINGS` is supported.
 
 ***
 
-#### `json(string $json) : void`
+#### `init(Parser $parser): void`
+
+Initializes the reader with the given parser.
+
+You do not need to call this if you're using one of [`json()`](#jsonstring-json-void), [`open()`](#openstring-uri-void), or [`stream()`](#streamresource-stream-void) methods. It's intended to be used with manual initialization of the parser, et al., in cases where custom components are required.
+
+***
+
+#### `json(string $json): void`
 
 Initializes the reader with the given JSON string.
 
 ***
 
-#### `open(string $uri) : void`
+#### `open(string $uri): void`
 
 Initializes the reader with the given local or remote file URI.
 
@@ -68,7 +72,7 @@ Throws an [`IOException`](#exceptions) if the given URI is not readable.
 
 ***
 
-#### `stream(resource $stream) : void`
+#### `stream(resource $stream): void`
 
 Initializes the reader with the given stream resource such as that returned by [`fopen()`](http://php.net/fopen).
 
@@ -77,35 +81,37 @@ Throws an [`IOException`](#exceptions) if the given stream resource is not reada
 
 ***
 
-#### `type() : int`
+#### `type(): string`
 
-Returns the type of the current node, one of the JsonReader [constants](#constants).
+Returns the type of the current node, one of the JsonReader [node constants](#constants).
 
 ***
 
-#### `name() : string|null`
+#### `name(): string|null`
 
 Returns the name, if any, of the current node - i.e. the property name of an object member.
 
 ***
 
-#### `value() : mixed`
+#### `value(): mixed`
 
-Returns the value of the current node. For array and object nodes this will be evaluated on demand - their trees built and returned in their entirety.
+Returns the value of the current node.
+
+For array and object nodes this will be evaluated on demand - their trees built and returned in their entirety. (Note that this means the object or array will have to be parsed and built in memory at once, so if you attempt this at the root of the document you're losing all benefits this library has over `json_decode()`.)
 
 Objects will be returned as arrays with strings for keys. Trying to return `stdClass` objects would gain nothing but exposure to edge cases where valid JSON produces property names that are not allowed in PHP objects (e.g. "" or "\u0000".)
 
-Numbers will be returned as strings. The JSON specification places no limits on the range or precision of numbers, and returning them as strings allows you to handle them as you wish. For typical cases where you'd expect an integer or float an automatic cast like `$value = +$reader->value()` is sufficient, while in others you may want to use [BC Math](http://php.net/bcmath) or [GMP](http://php.net/gmp) depending on your application.
+If `JsonReader::FLOATS_AS_STRINGS` was given to the constructor, floats will be returned as their original strings. This includes any JSON number with a decimal point or exponent, as well as those above `PHP_INT_MAX` or below `PHP_INT_MIN`. The JSON specification places no limits on the range or precision of numbers, and returning floats as strings allows you to handle them with [BC Math](http://php.net/bcmath) or [GMP](http://php.net/gmp) as needed.
 
 ***
 
-#### `depth() : int`
+#### `depth(): int`
 
 Returns the depth of the current node in the tree, starting at 0.
 
 ***
 
-#### `next(string $name = null) : bool`
+#### `next(string $name = null): bool`
 
 Move to the next node, skipping subtrees. If a name is given it will continue until a node of that name is reached or the document ends.
 
@@ -113,7 +119,7 @@ Throws an [`Exception`](#exceptions) if called before data has been initialized.
 
 ***
 
-#### `read(string $name = null) : bool`
+#### `read(string $name = null): bool`
 
 Move to the next node. If a name is given it will continue until a node of that name is reached or the document ends.
 
@@ -121,9 +127,9 @@ Throws an [`Exception`](#exceptions) if called before data has been initialized.
 
 ***
 
-#### `close() : void`
+#### `close(): void`
 
-Closes the parser. Note that a file handle passed to [`stream()`](#streamresource-stream--void) will not be closed by this method. That is left to the caller.
+Closes the parser. Note that a file handle passed to [`stream()`](#streamresource-stream-void) will not be closed by this method. That is left to the caller.
 
 ***
 
