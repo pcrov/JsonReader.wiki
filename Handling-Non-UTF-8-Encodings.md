@@ -1,5 +1,7 @@
-[RFC 7159][1] specifies that JSON be encoded in UTF-8, UTF-16, or UTF-32 (without a byte order mark.)
-This parser only supports UTF-8 and there are no plans to change that.
+[RFC 8259][1] specifies that:
+> JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8.
+
+While this allows for other encodings to be used within a closed ecosystem, this parser only supports UTF-8 and there are no plans to change that.
 
 If you need to parse JSON that's in another encoding you can use an [iconv][2] stream filter to transcode it to UTF-8 on the fly.
 
@@ -30,7 +32,7 @@ $reader->open(
 
 Keep in mind that any output from the reader will be in UTF-8.
 
-[1]: https://tools.ietf.org/html/rfc7159#page-9
+[1]: https://tools.ietf.org/html/rfc8259#section-8.1
 [2]: http://php.net/iconv
 [3]: http://php.net/stream_filter_append
 [4]: https://github.com/pcrov/JsonReader/wiki/JsonReader-API#streamresource-stream--void
