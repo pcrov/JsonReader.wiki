@@ -6,6 +6,7 @@
     - [`init()`](#initparser-parser-void)
     - [`json()`](#jsonstring-json-void)
     - [`open()`](#openstring-uri-void)
+    - [`psr7Stream()`](#psr7streampsrhttpmessagestreaminterface-stream-void)
     - [`stream()`](#streamresource-stream-void)
     - [`type()`](#type-int)
     - [`name()`](#name-stringnull)
@@ -69,6 +70,14 @@ Initializes the reader with the given JSON string.
 Initializes the reader with the given local or remote file URI.
 
 Throws an [`IOException`](#exceptions) if the given URI is not readable.
+
+***
+
+#### `psr7Stream(\Psr\Http\Message\StreamInterface $stream): void`
+
+Initializes the reader with the given PSR-7 stream.
+
+Throws an [`IOException`](#exceptions) if the given stream is not readable.
 
 ***
 
