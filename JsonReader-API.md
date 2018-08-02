@@ -55,7 +55,7 @@ Accepts a bit field of options. Currently only `JsonReader::FLOATS_AS_STRINGS` i
 
 Initializes the reader with the given parser.
 
-You do not need to call this if you're using one of [`json()`](#jsonstring-json-void), [`open()`](#openstring-uri-void), or [`stream()`](#streamresource-stream-void) methods. It's intended to be used with manual initialization of the parser, et al., in cases where custom components are required.
+You do not need to call this if you're using one of [`json()`](#jsonstring-json-void), [`open()`](#openstring-uri-void), [`psr7Stream()`](#psr7streampsrhttpmessagestreaminterface-stream-void), or [`stream()`](#streamresource-stream-void) methods. It's intended to be used with manual initialization of the parser, et al., in cases where custom components are required.
 
 ***
 
