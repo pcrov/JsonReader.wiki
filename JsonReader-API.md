@@ -3,7 +3,7 @@
 - [The `JsonReader` Class](#the-jsonreader-class)
   - [Constants](#constants)
   - [Methods](#methods)
-    - [`init()`](#inittraversable-parser-void)
+    - [`init()`](#initparser-parser-void)
     - [`json()`](#jsonstring-json-void)
     - [`open()`](#openstring-uri-void)
     - [`stream()`](#streamresource-stream-void)
