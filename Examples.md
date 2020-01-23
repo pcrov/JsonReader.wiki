@@ -138,3 +138,39 @@ Array
     [type] => Maple
 )
 ```
+
+## Example 5
+
+Handle a common structure - an array of objects.
+
+```php
+use pcrov\JsonReader\JsonReader;
+
+$json = <<<'JSON'
+[
+    { "id": 5002, "type": "Glazed" },
+    { "id": 5006, "type": "Chocolate with Sprinkles" },
+    { "id": 5004, "type": "Maple" }
+]
+JSON;
+
+$reader = new JsonReader();
+$reader->json($json);
+
+$reader->read(); // Begin array
+$reader->read(); // First element, or end of array
+while($reader->type() === JsonReader::OBJECT) {
+    $data = $reader->value();
+    printf("%d: %s\n", $data["id"], $data["type"]);
+
+    $reader->next();
+}
+
+$reader->close();
+```
+Output:
+```
+5002: Glazed
+5006: Chocolate with Sprinkles
+5004: Maple
+```
