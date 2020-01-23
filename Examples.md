@@ -141,7 +141,7 @@ Array
 
 ## Example 5
 
-Handle a common structure - an array of objects.
+Handle a common structure - an array of objects which are individually small enough to hold in memory.
 
 ```php
 use pcrov\JsonReader\JsonReader;
