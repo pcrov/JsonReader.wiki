@@ -106,7 +106,7 @@ Returns the name, if any, of the current node - i.e. the property name of an obj
 
 Returns the value of the current node.
 
-For array and object nodes this will be evaluated on demand - their trees built and returned in their entirety. (Note that this means the object or array will have to be parsed and built in memory at once, so if you attempt this at the root of the document you're losing all benefits this library has over `json_decode()`.)
+For array and object nodes this will be evaluated on demand - their trees built and returned in their entirety. (Note that this means the object or array will have to be parsed and built in memory at once, so if you attempt this at the root of the document you're losing all benefits this library has over `json_decode()`. Nodes parsed in this way remain cached until they're read past.)
 
 Objects will be returned as arrays with strings for keys. Trying to return `stdClass` objects would gain nothing but exposure to edge cases where valid JSON produces property names that are not allowed in PHP objects (e.g. "" or "\u0000".)
 
